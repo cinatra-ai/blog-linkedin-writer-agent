@@ -3,7 +3,7 @@
   "component_type": "Flow",
   "id": "blog-linkedin-writer-agent-flow",
   "name": "Blog LinkedIn Writer Agent",
-  "description": "Stateless leaf agent that writes a short promotional LinkedIn post for a published company blog post. Takes companyUrl, postTitle, postExcerpt, blogPostContent, blogPostUrl, destinationType, destinationName and returns { post, notes }. No HITL. Single bridge invocation for the asset-blog LinkedIn post drafting workflow; no toolbox is declared, so platform default-toolbox injection applies.",
+  "description": "Stateless leaf agent that writes a short promotional LinkedIn post for a published company blog post. Takes companyUrl, postTitle, postExcerpt, blogPostContent, blogPostUrl, destinationType, destinationName and returns { post, notes }. No HITL. Single bridge invocation for the asset-blog LinkedIn post drafting workflow; an empty toolbox list (data.toolbox_ids) and an empty tool list (metadata.cinatra.tools), so the step is offered no tool.",
   "metadata": {
     "cinatra": {
       "type": "flow",
@@ -376,8 +376,9 @@
         "cinatra": {
           "riskClass": "read_only",
           "requiresApproval": false,
+          "tools": [],
           "packageName": "@cinatra-ai/blog-linkedin-writer-agent",
-          "description": "Single ApiNode \u2192 /api/llm-bridge. The agent's operating instructions are inline in data.system (no embedded skill bundle). Single bridge invocation; no toolbox is declared, so platform default-toolbox injection applies. No skill-id declarations are used."
+          "description": "Single ApiNode \u2192 /api/llm-bridge. The agent's operating instructions are inline in data.system (no embedded skill bundle). Single bridge invocation; an empty toolbox list (data.toolbox_ids) and an empty tool list (metadata.cinatra.tools), so the step is offered no tool. No skill-id declarations are used."
         }
       }
     },
